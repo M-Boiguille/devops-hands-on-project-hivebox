@@ -55,3 +55,11 @@ Format : une entrée par session. Ne jamais supprimer ; on ajoute en haut.
 - Données : recommandation = openSenseMap pour le roadmap + abstraction `DataSource` +
   variante open data FR en Phase 5/7. À confirmer.
 - Azure = cible Terraform (crédits puis free tier/consommation maîtrisée).
+
+### Mise en service de l'App (même jour)
+
+- App **installée** sur le repo : installation id `191196454`, repo `M-Boiguille/devops-hands-on-project-hivebox`.
+- Permissions : issues RW, contents RW, metadata R, pull_requests RW, projects RW.
+- Token d'installation validé ; commentaire test posté en tant que **`hivebox-mentor[bot]`** (type `Bot`).
+- `main` : **1 review obligatoire** activée (gate = approbation de l'App).
+- Rappel : PAT `ghp_...` exposé → **à révoquer** par l'apprenant.
