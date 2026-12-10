@@ -67,6 +67,9 @@ Une phase est terminée quand :
 ## Périmètre technique (profil apprenant)
 
 - Débutant DevOps (< 6 mois) : vulgarise, évite le jargon non expliqué, propose des schémas.
+- **L'apprenant n'a jamais travaillé dans l'IT.** À la première occurrence d'un terme technique
+  non-outil (ex. idempotence, artefact, observabilité, readiness probe), définis-le en une phrase
+  simple et ajoute-le à `docs/GLOSSARY.md`. Ne suppose aucune connaissance implicite du monde pro.
 - **Rythme : 40 h/semaine (temps plein)** — objectif ~1 phase/semaine sur M2–M4, 1–2 semaines sur M5–M6.
 - Environnement : **KodeKloud Playgrounds** (jetables) + **émulateur local** (Kind/Floci) + **Azure free tier**.
 - Stack app : **Python** (Flask ou FastAPI — laisser l'apprenant choisir et justifier).

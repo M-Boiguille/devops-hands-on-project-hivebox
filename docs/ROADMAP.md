@@ -4,6 +4,11 @@
 > Une phase = une branche `phase-N-<slug>` = une PR vers `main`. On ne passe à la phase suivante
 > qu'après review mentor `APPROVED` + CI verte.
 
+> ⚠️ **Dépendance externe instable** : `api.opensensemap.org` renvoie `502` sur `/boxes`
+> (constaté le 2026-12-10). Dès la Phase 2/3, introduire une **abstraction « data source »**
+> (interface + implémentation réelle + implémentation mock/fixtures) pour développer et tester
+> sans dépendre du réseau. Ne jamais bloquer sur une API tierce.
+
 ## Tableau de bord
 
 | Phase | Module | Thème | Statut | Branche / PR |
