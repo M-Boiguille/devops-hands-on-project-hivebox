@@ -85,10 +85,10 @@ Décisions + justification :
 ## Décisions de projet
 
 - **Méthode** : **Kanban** (flux continu, WIP ≤ 2). Pas de Scrum : rôles/cérémonies inadaptés au solo.
-- **Données** : HiveBox/openSenseMap reste le véhicule du roadmap (phases 1–6), avec une
-  abstraction `DataSource` (implémentation réelle + mock/fixtures) car l'API est instable.
-  Variante **open data française** (ex. RTE éCO2mix, data.gouv.fr) en Phase 5 ou 7 (capstone)
-  pour la vitrine recruteur — *recommandation mentor, à confirmer*.
+- **Données** : **open data française dès la Phase 1** — dataset Vélib' Métropole
+  (`opendata.paris.fr`, API Opendatasoft v2.1, temps réel, sans auth). openSenseMap abandonné.
+  Abstraction `DataSource` conservée (implémentation réelle + mock/fixtures) pour les tests et
+  les rate limits. Variante secondaire possible (RTE éCO2mix) pour prouver la pluggabilité.
 - **Cloud** : **Azure** (crédits puis free tier / consommation maîtrisée) comme cible Terraform ;
   Kind local pour dev/CI. Hetzner = option k3s secondaire, hors scope par défaut.
 

@@ -5,6 +5,11 @@
 
 # HiveBox - DevOps End-to-End Hands-On Project
 
+> [!NOTE]
+> **Fork personnalisé — variante open data française.** Ce projet suit la démarche HiveBox du
+> Dynamic DevOps Roadmap, mais utilise **Vélib' Métropole** (open data Paris) comme source de
+> données au lieu d'openSenseMap. Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour le plan adapté.
+
 <p align="center">
   <a href="https://devopsroadmap.io/projects/hivebox" style="display: block; padding: .5em 0; text-align: center;">
     <img alt="HiveBox - DevOps End-to-End Hands-On Project" border="0" width="90%" src="https://devopsroadmap.io/img/projects/hivebox-devops-end-to-end-project.png" />
@@ -39,7 +44,7 @@ Here is a pre-start checklist:
 - [Create GitHub project board](https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project) for this repository (use `Kanban` template).
 - Each phase should be presented as a pull request against the `main` branch. Don’t push directly to the main branch!
 - Document as you go. Always assume that someone else will read your project at any phase.
-- You can get senseBox IDs by checking the [openSenseMap](https://opensensemap.org/) website. Use 3 senseBox IDs close to each other (you can use the following [5eba5fbad46fb8001b799786](https://opensensemap.org/explore/5eba5fbad46fb8001b799786), [5c21ff8f919bf8001adf2488](https://opensensemap.org/explore/5c21ff8f919bf8001adf2488), and [5ade1acf223bd80019a1011c](https://opensensemap.org/explore/5ade1acf223bd80019a1011c)). Just copy the IDs, you will need them in the next steps.
+- Data source for this fork: **Vélib' Métropole** (open data Paris) — pick 3 `stationcode` values from the [dataset](https://opendata.paris.fr/explore/dataset/velib-disponibilite-en-temps-reel/). Suggested: `7009`, `15104`, `12127`. See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 <br/>
 <p align="center">

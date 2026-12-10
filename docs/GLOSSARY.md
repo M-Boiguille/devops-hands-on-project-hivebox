@@ -49,8 +49,19 @@
 - **Test unitaire** — Teste une petite unité (fonction) isolément.
 - **Test d'intégration** — Teste plusieurs composants ensemble (ex. API + cache).
 - **Test E2E (end-to-end)** — Teste le système complet comme un utilisateur. *Ex. Venom.*
-- **Fixture / Mock** — Données simulées pour tester sans dépendre du réseau. *Utile car openSenseMap est instable.*
+- **Fixture / Mock** — Données simulées pour tester sans dépendre du réseau. *Utile car l'API externe peut être lente, limitée (rate limit) ou indisponible.*
 - **SemVer** — Versionnage `MAJOR.MINOR.PATCH` (ex. `v0.0.1`). *Communication claire des changements.*
+
+## Données & API
+
+- **Open data** — Données publiques publiées pour être librement réutilisées (ex. Vélib'). *Source du projet.*
+- **API** — Interface programmatique qui permet à un programme d'interroger un service.
+- **API REST** — API HTTP organisée en URLs et méthodes (`GET`, `POST`…).
+- **Endpoint** — Une URL précise d'une API (ex. `/version`, `/availability`).
+- **JSON** — Format texte clé/valeur pour échanger des données entre programmes.
+- **Rate limit (quota)** — Nombre maximal d'appels autorisés sur une période. *À respecter : cache + backoff.*
+- **Fraîcheur (data freshness)** — Ancienneté de la donnée (ici le champ `duedate`). *Trop vieille = service non fiable.*
+- **GBFS** — General Bikeshare Feed Specification : standard ouvert pour publier la disponibilité des vélos en libre-service.
 
 ## Conteneurs & infra
 

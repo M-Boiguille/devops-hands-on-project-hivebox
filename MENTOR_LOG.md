@@ -63,3 +63,15 @@ Format : une entrée par session. Ne jamais supprimer ; on ajoute en haut.
 - Token d'installation validé ; commentaire test posté en tant que **`hivebox-mentor[bot]`** (type `Bot`).
 - `main` : **1 review obligatoire** activée (gate = approbation de l'App).
 - Rappel : PAT `ghp_...` exposé → **à révoquer** par l'apprenant.
+
+---
+
+## 2026-12-10 — Bascule open data française (Vélib')
+
+- Décision apprenant : **B** — source française dès maintenant, contenu adapté (pas d'openSenseMap).
+- Source : dataset `velib-disponibilite-en-temps-reel` (opendata.paris.fr), API Opendatasoft v2.1,
+  ~1 500 stations, temps réel, **sans auth**. Vérifié en live (HTTP 200).
+- 3 stations : `7009` Assemblée Nationale, `15104` HEGP, `12127` Tremblay - Lac des Minimes.
+- Domaine adapté : `/availability` remplace `/temperature` ; `status` = `Closed` / `Unavailable` / `Available`.
+- Abstraction `DataSource` conservée (mock/fixtures, rate limits). Variante secondaire RTE éCO2mix possible.
+- Docs mis à jour : ROADMAP, MENTORSHIP, SOURCES, GLOSSARY, charter.

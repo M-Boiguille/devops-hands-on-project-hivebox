@@ -29,16 +29,17 @@
 
 ## 5. Données & dépendances externes
 
-- Source : **openSenseMap** (API `https://api.opensensemap.org`)
-- 3 senseBox IDs retenus : `…`, `…`, `…`
-- **Risque** : API instable (502 constaté). Mitigation : abstraction « data source » + fixtures/mocks.
+- Source : **Vélib' Métropole** (open data Paris) — dataset `velib-disponibilite-en-temps-reel`
+  via l'API Opendatasoft v2.1 (`https://opendata.paris.fr`). Temps réel, sans authentification.
+- 3 codes station retenus : `…`, `…`, `…`
+- **Risque** : rate limits / latence / indisponibilité. Mitigation : abstraction « data source » + fixtures/mocks.
 - Fréquence de rafraîchissement : à préciser (ex. cache 5 min en phase 5)
 
 ## 6. Critères de succès de la phase 1
 
 - [ ] Board Kanban opérationnel (7 phases en issues)
 - [ ] Méthode choisie + justifiée
-- [ ] 3 senseBox IDs notés
+- [ ] 3 codes station Vélib' notés
 - [ ] Ce charter complété et commité
 - [ ] Aucun code applicatif
 
