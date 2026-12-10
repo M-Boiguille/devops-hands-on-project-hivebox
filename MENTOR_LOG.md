@@ -22,3 +22,20 @@ Format : une entrée par session. Ne jamais supprimer ; on ajoute en haut.
 - Flask ou FastAPI ? (à trancher en début de Phase 2, avec justification)
 - Azure free tier : région + budget/garde-fous avant Phase 4.
 - Compte mentor : username + PAT à fournir pour activer la review obligatoire.
+
+---
+
+## 2026-12-10 — Suite setup
+
+- Identité mentor : passage à une **GitHub App** (`hivebox-mentor`) plutôt qu'un 2ᵉ compte perso.
+  Création UI par l'apprenant ; token d'installation généré par `scripts/github-app-token.sh`.
+- Ajout : `docs/GITHUB_APP.md`, `scripts/github-app-token.sh`, `scripts/mentor-gh.sh`,
+  `docs/GLOSSARY.md`, `docs/templates/charter.md`.
+- Pédagogie : l'apprenant n'a **jamais travaillé dans l'IT** → définir chaque terme non-outil
+  (glossaire vivant).
+- **openSenseMap** testé : racine `200`, mais `/boxes` → `502 Bad Gateway` (upstream HS, pas local).
+  Mitigation décidée : abstraction « data source » + fixtures/mocks dès Phase 2/3.
+- Charter : objectif = « passer d'autodidacte à DevOps employable ». Contraintes = 40 h/sem,
+  playgrounds + KodeKloud + Hetzner + Azure (~100 $) + serveur local (Ryzen 5 4500, 16 Go, Ubuntu).
+- Méthode : **Kanban** recommandé (solo). Pas de 2ᵉ projet d'exercice ; Scrum se simule plus tard.
+- Question hors-scope (point 2) non résolue : à clarifier par l'apprenant.
