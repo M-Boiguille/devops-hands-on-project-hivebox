@@ -88,3 +88,14 @@ Format : une entrée par session. Ne jamais supprimer ; on ajoute en haut.
   (Lyon 7e / Vénissieux / Oullins).
 - Vérifié en live : `station_information` + `station_status` HTTP 200, 3 IDs présents.
 - Docs : ROADMAP, MENTORSHIP, SOURCES, GLOSSARY, README, template + charter Phase 1.
+
+---
+
+## 2026-12-10 — Phase 1 terminée, Phase 2 démarrée
+
+- Phase 1 mergée (PR #14) : board, Kanban, charter, source Vélo'v, aucun code applicatif.
+- Issue #2 fermée ; board → Done. Issue #3 (`phase-2`) → In Progress.
+- Phase 2 (`phase-2-v0.0.1`) : app `print("v0.0.1")` + Dockerfile. `docker build`/`run` OK
+  (image ~141 MB, sortie `v0.0.1`).
+- Revue Phase 2 : manque `.dockerignore`, commande `docker build` du README incorrecte,
+  base `python:slim-bookworm` non pinnée, `ADD` → `COPY`.
