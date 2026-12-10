@@ -1,22 +1,27 @@
-# HiveBox × Vélib' — Roadmap mentorée (7 phases)
+# HiveBox × Vélo'v — Roadmap mentorée (7 phases)
 
 > Référence : https://devopsroadmap.io/projects/hivebox/
 > Une phase = une branche `phase-N-<slug>` = une PR vers `main`. On ne passe à la phase suivante
 > qu'après review mentor `APPROVED` + CI verte.
 
 > **Variante open data française** : on garde la démarche HiveBox du roadmap, mais la source de
-> données est **Vélib' Métropole** (open data Paris), temps réel et **sans authentification**.
+> données est **Vélo'v** (Métropole de Lyon), en **GBFS v2.3**, temps réel et **sans authentification**.
 
 ## Source de données
 
-- **Dataset** : `velib-disponibilite-en-temps-reel` sur `https://opendata.paris.fr`.
-- **API** : Opendatasoft Explore v2.1 —
-  `https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records`
-- **Volume** : ~1 500 stations, mise à jour fréquente (champ `duedate`).
-- **Champs utiles** : `stationcode`, `name`, `capacity`, `numbikesavailable`, `mechanical`, `ebike`,
-  `numdocksavailable`, `is_installed`, `is_renting`, `is_returning`, `coordonnees_geo`.
-- **3 stations retenues** : `7009` (Assemblée Nationale), `15104` (Hôpital Européen Georges Pompidou),
-  `12127` (Tremblay - Lac des Minimes) — modifiables par variable d'environnement.
+- **GBFS (temps réel, JSON)** :
+  `https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov/gbfs.json`
+  → `station_information.json` (nom, capacité, lat/lon) + `station_status.json` (vélos, bornes, état).
+- **Métadonnées (commune, arrondissement)** : WFS `data.grandlyon.com` —
+  `.../ows?service=WFS&typename=metropole-de-lyon:jcd_jcdecaux.jcdvelov&outputFormat=application/json`
+  (jointure : GBFS `station_id` = WFS `number`).
+- **Volume** : ~466 stations, `ttl` 5 s (statut), fraîcheur observée ~30 s.
+- **Champs utiles (`station_status`)** : `num_bikes_available`, `num_docks_available`,
+  `is_installed`, `is_renting`, `is_returning`, `vehicle_types_available` (mechanical/electrical).
+- **3 stations retenues (Lyon / Lyon Sud)** : `7006` (GERLAND), `16005` (VENISSIEUX - GARE),
+  `20001` (OULLINS - GARE) — modifiables par variable d'environnement.
+- **Périmètre « Lyon Sud »** : filtrable via `commune` / `code_insee` du WFS
+  (Lyon 7e/8e, Vénissieux, Saint-Fons, Oullins, Saint-Genis-Laval, Pierre-Bénite, La Mulatière…).
 - ⚠️ **Risques** : rate limits, latence, indisponibilité. Dès la Phase 2/3, introduire une
   **abstraction « data source »** (interface + implémentation réelle + implémentation mock/fixtures)
   pour développer et tester sans dépendre du réseau. Ne jamais bloquer sur une API tierce.
@@ -42,13 +47,13 @@ Légende : ⬜ à faire · 🟡 en cours · 🟢 PR approuvée · ✅ merge
 - Comprendre son rôle, collaboration, SDLC, Agile.
 - Choisir la méthode (Kanban recommandé) et le justifier.
 - Créer le board Kanban (GitHub Projects), les epics/issues par phase.
-- Sélectionner 3 stations Vélib' (codes `stationcode`).
+- Sélectionner 3 stations Vélo'v (codes `station_id`).
 - Rédiger un mini charter : objectifs, non-objectifs, contraintes.
 
 **DoD**
 - [ ] Board Kanban opérationnel + issues des 7 phases
 - [ ] Méthode Agile choisie + justification (1 paragraphe)
-- [ ] 3 codes station Vélib' notés dans un doc
+- [ ] 3 codes station Vélo'v notés dans un doc
 - [ ] Charter (objectifs / hors-scope / contraintes) commité
 - [ ] Pas de code applicatif
 
@@ -82,7 +87,7 @@ Légende : ⬜ à faire · 🟡 en cours · 🟢 PR approuvée · ✅ merge
 
 ## Phase 4 — Config, metrics, Kind, CD (module 4)
 
-- Stations Vélib' configurables par variables d'environnement (codes station).
+- Stations Vélo'v configurables par variables d'environnement (codes station).
 - `GET /metrics` (métriques Prometheus par défaut).
 - `/availability` ajoute `status` : `Closed` (non installée), `Unavailable` (non louable), `Available`.
 - Tests d'intégration.

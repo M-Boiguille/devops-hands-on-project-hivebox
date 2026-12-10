@@ -29,8 +29,9 @@
 
 ## 5. Données & dépendances externes
 
-- Source : **Vélib' Métropole** (open data Paris) — dataset `velib-disponibilite-en-temps-reel`
-  via l'API Opendatasoft v2.1 (`https://opendata.paris.fr`). Temps réel, sans authentification.
+- Source : **Vélo'v** (Métropole de Lyon) — flux **GBFS v2.3**
+  (`https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov/gbfs.json`), temps réel, sans authentification.
+- Enrichissement : WFS `data.grandlyon.com` (`commune`, `code_insee`) pour filtrer **Lyon Sud**.
 - 3 codes station retenus : `…`, `…`, `…`
 - **Risque** : rate limits / latence / indisponibilité. Mitigation : abstraction « data source » + fixtures/mocks.
 - Fréquence de rafraîchissement : à préciser (ex. cache 5 min en phase 5)
@@ -39,7 +40,7 @@
 
 - [ ] Board Kanban opérationnel (7 phases en issues)
 - [ ] Méthode choisie + justifiée
-- [ ] 3 codes station Vélib' notés
+- [ ] 3 codes station Vélo'v notés
 - [ ] Ce charter complété et commité
 - [ ] Aucun code applicatif
 

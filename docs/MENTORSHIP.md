@@ -85,10 +85,10 @@ Décisions + justification :
 ## Décisions de projet
 
 - **Méthode** : **Kanban** (flux continu, WIP ≤ 2). Pas de Scrum : rôles/cérémonies inadaptés au solo.
-- **Données** : **open data française dès la Phase 1** — dataset Vélib' Métropole
-  (`opendata.paris.fr`, API Opendatasoft v2.1, temps réel, sans auth). openSenseMap abandonné.
-  Abstraction `DataSource` conservée (implémentation réelle + mock/fixtures) pour les tests et
-  les rate limits. Variante secondaire possible (RTE éCO2mix) pour prouver la pluggabilité.
+- **Données** : **open data française dès la Phase 1** — **Vélo'v** (Métropole de Lyon), flux
+  **GBFS v2.3** temps réel sans auth (`download.data.grandlyon.com`), enrichi par le WFS
+  `data.grandlyon.com` (`commune`, `code_insee`) pour le périmètre **Lyon Sud**. openSenseMap et
+  Vélib' abandonnés. Abstraction `DataSource` conservée (mock/fixtures, rate limits).
 - **Cloud** : **Azure** (crédits puis free tier / consommation maîtrisée) comme cible Terraform ;
   Kind local pour dev/CI. Hetzner = option k3s secondaire, hors scope par défaut.
 
