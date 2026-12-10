@@ -15,8 +15,10 @@
 **App / code**
 - Python — https://docs.python.org/3/
 - Flask — https://flask.palletsprojects.com/ · FastAPI — https://fastapi.tiangolo.com/
-- Vélib' Métropole (open data Paris) — https://opendata.paris.fr/explore/dataset/velib-disponibilite-en-temps-reel/
-- Opendatasoft Explore API v2.1 — https://help.opendatasoft.com/apis/ods-explore-v2/
+- Vélo'v — GBFS officiel (Métropole de Lyon) — https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov/gbfs.json
+- GBFS — spécification — https://github.com/MobilityData/gbfs
+- data.grandlyon.com (WFS/GeoJSON) — https://data.grandlyon.com
+- transport.data.gouv.fr (TCL, Dott, Voi) — https://transport.data.gouv.fr
 - Semantic Versioning — https://semver.org/
 - Twelve-Factor App — https://12factor.net/
 - REST API best practices — https://learn.microsoft.com/azure/architecture/best-practices/api-design

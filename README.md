@@ -7,7 +7,7 @@
 
 > [!NOTE]
 > **Fork personnalisé — variante open data française.** Ce projet suit la démarche HiveBox du
-> Dynamic DevOps Roadmap, mais utilise **Vélib' Métropole** (open data Paris) comme source de
+> Dynamic DevOps Roadmap, mais utilise **Vélo'v** (Métropole de Lyon, flux GBFS) comme source de
 > données au lieu d'openSenseMap. Voir [`docs/ROADMAP.md`](docs/ROADMAP.md) pour le plan adapté.
 
 <p align="center">
@@ -44,7 +44,7 @@ Here is a pre-start checklist:
 - [Create GitHub project board](https://docs.github.com/en/issues/planning-and-tracking-with-projects/creating-projects/creating-a-project) for this repository (use `Kanban` template).
 - Each phase should be presented as a pull request against the `main` branch. Don’t push directly to the main branch!
 - Document as you go. Always assume that someone else will read your project at any phase.
-- Data source for this fork: **Vélib' Métropole** (open data Paris) — pick 3 `stationcode` values from the [dataset](https://opendata.paris.fr/explore/dataset/velib-disponibilite-en-temps-reel/). Suggested: `7009`, `15104`, `12127`. See [`docs/ROADMAP.md`](docs/ROADMAP.md).
+- Data source for this fork: **Vélo'v** (Métropole de Lyon) — GBFS feed at `https://download.data.grandlyon.com/files/rdata/jcd_jcdecaux.jcdvelov/gbfs.json`. Suggested station IDs: `7006` (Gerland), `16005` (Vénissieux Gare), `20001` (Oullins Gare). See [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 <br/>
 <p align="center">

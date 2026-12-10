@@ -75,3 +75,16 @@ Format : une entrée par session. Ne jamais supprimer ; on ajoute en haut.
 - Domaine adapté : `/availability` remplace `/temperature` ; `status` = `Closed` / `Unavailable` / `Available`.
 - Abstraction `DataSource` conservée (mock/fixtures, rate limits). Variante secondaire RTE éCO2mix possible.
 - Docs mis à jour : ROADMAP, MENTORSHIP, SOURCES, GLOSSARY, charter.
+
+---
+
+## 2026-12-10 — Bascule finale Vélo'v (Lyon)
+
+- Décision apprenant : **Vélo'v** (Métropole de Lyon), pas Vélib' (Paris).
+- GBFS v2.3 officiel : 466 stations, `ttl` 5 s, fraîcheur ~30 s, sans auth.
+- Enrichissement WFS `data.grandlyon.com` : `commune`, `nmarrond`, `code_insee` ; jointure
+  GBFS `station_id` = WFS `number` (vérifié sur la station 1024 / ROUVILLE).
+- 3 stations : `7006` GERLAND, `16005` VENISSIEUX - GARE, `20001` OULLINS - GARE
+  (Lyon 7e / Vénissieux / Oullins).
+- Vérifié en live : `station_information` + `station_status` HTTP 200, 3 IDs présents.
+- Docs : ROADMAP, MENTORSHIP, SOURCES, GLOSSARY, README, template + charter Phase 1.

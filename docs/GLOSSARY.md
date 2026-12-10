@@ -54,14 +54,15 @@
 
 ## Données & API
 
-- **Open data** — Données publiques publiées pour être librement réutilisées (ex. Vélib'). *Source du projet.*
+- **Open data** — Données publiques publiées pour être librement réutilisées (ex. Vélo'v). *Source du projet.*
 - **API** — Interface programmatique qui permet à un programme d'interroger un service.
 - **API REST** — API HTTP organisée en URLs et méthodes (`GET`, `POST`…).
 - **Endpoint** — Une URL précise d'une API (ex. `/version`, `/availability`).
 - **JSON** — Format texte clé/valeur pour échanger des données entre programmes.
 - **Rate limit (quota)** — Nombre maximal d'appels autorisés sur une période. *À respecter : cache + backoff.*
-- **Fraîcheur (data freshness)** — Ancienneté de la donnée (ici le champ `duedate`). *Trop vieille = service non fiable.*
-- **GBFS** — General Bikeshare Feed Specification : standard ouvert pour publier la disponibilité des vélos en libre-service.
+- **Fraîcheur (data freshness)** — Ancienneté de la donnée (ici `last_reported` / `last_updated`). *Trop vieille = service non fiable.*
+- **GBFS** — General Bikeshare Feed Specification : standard ouvert pour publier la disponibilité des vélos en libre-service. *Format de Vélo'v.*
+- **WFS** — Web Feature Service : API standard pour interroger des données géographiques (ex. GeoServer). *Sert à récupérer `commune` / `code_insee`.*
 
 ## Conteneurs & infra
 
