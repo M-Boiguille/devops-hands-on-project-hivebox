@@ -82,6 +82,16 @@ Décisions + justification :
 - Require status checks to pass (compléter quand la CI existe en M3).
 - Interdire force-push et bypass.
 
+## Décisions de projet
+
+- **Méthode** : **Kanban** (flux continu, WIP ≤ 2). Pas de Scrum : rôles/cérémonies inadaptés au solo.
+- **Données** : HiveBox/openSenseMap reste le véhicule du roadmap (phases 1–6), avec une
+  abstraction `DataSource` (implémentation réelle + mock/fixtures) car l'API est instable.
+  Variante **open data française** (ex. RTE éCO2mix, data.gouv.fr) en Phase 5 ou 7 (capstone)
+  pour la vitrine recruteur — *recommandation mentor, à confirmer*.
+- **Cloud** : **Azure** (crédits puis free tier / consommation maîtrisée) comme cible Terraform ;
+  Kind local pour dev/CI. Hetzner = option k3s secondaire, hors scope par défaut.
+
 ## Rythme (temps plein 40 h/semaine)
 
 - M1 : quelques jours (théorie + cadrage).

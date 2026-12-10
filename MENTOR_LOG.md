@@ -39,3 +39,19 @@ Format : une entrée par session. Ne jamais supprimer ; on ajoute en haut.
   playgrounds + KodeKloud + Hetzner + Azure (~100 $) + serveur local (Ryzen 5 4500, 16 Go, Ubuntu).
 - Méthode : **Kanban** recommandé (solo). Pas de 2ᵉ projet d'exercice ; Scrum se simule plus tard.
 - Question hors-scope (point 2) non résolue : à clarifier par l'apprenant.
+
+---
+
+## 2026-12-10 — App, sécurité, décisions
+
+- **Incident sécurité** : `~/.config/hivebox/mentor.env` contenait un PAT `ghp_...` en clair
+  (exposé). Action : token retiré du fichier, **à révoquer côté GitHub**. Le mentor n'utilise
+  que l'App.
+- GitHub App `hivebox-mentor` (id 6147622) créée, clé privée OK, **mais pas encore installée**
+  sur le repo (`/app/installations` vide). À installer via UI.
+- `mentor.env` corrigé (quote non fermée supprimée, ID d'installation au mauvais format retiré).
+- Répartition du travail actée : mentor = plomberie faible ROI ; apprenant = cœur DevOps.
+  Encodé dans `AGENTS.md`.
+- Données : recommandation = openSenseMap pour le roadmap + abstraction `DataSource` +
+  variante open data FR en Phase 5/7. À confirmer.
+- Azure = cible Terraform (crédits puis free tier/consommation maîtrisée).
