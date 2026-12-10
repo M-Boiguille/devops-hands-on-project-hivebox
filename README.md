@@ -53,3 +53,17 @@ Here is a pre-start checklist:
 ## Implementation
 
 ** ADD YOUR IMPLEMENTATION DOCUMENTATION HERE **
+
+---
+
+## Mentored track (IA)
+
+Ce fork suit le projet en mode **mentoré** avec un mentor IA. Repères :
+
+- [`AGENTS.md`](AGENTS.md) — contrat mentor (règles, reviews, DoD).
+- [`docs/ROADMAP.md`](docs/ROADMAP.md) — suivi des 7 phases + Definition of Done.
+- [`docs/MENTORSHIP.md`](docs/MENTORSHIP.md) — cycle de travail, branches, labels, reviews.
+- [`docs/COURSES.md`](docs/COURSES.md) — correspondance avec les cours KodeKloud.
+- [`docs/SOURCES.md`](docs/SOURCES.md) — références et ce qu'il faut fournir au mentor.
+- [`MENTOR_LOG.md`](MENTOR_LOG.md) — journal des décisions et progrès.
+- [`scripts/mentor-review.sh`](scripts/mentor-review.sh) — contexte de review / post de commentaire.
