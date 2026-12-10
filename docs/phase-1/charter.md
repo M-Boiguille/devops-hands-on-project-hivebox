@@ -27,15 +27,16 @@
 
 ## 5. Données & dépendances externes
 
-- Source : **openSenseMap** (API `https://api.opensensemap.org`)
-- 3 senseBox IDs retenus : `5eba5fbad46fb8001b799786`, `5c21ff8f919bf8001adf2488`, `5ade1acf223bd80019a1011c`
-- **Risque** : API instable (502 constaté). Mitigation : abstraction « data source » + fixtures/mocks.
+- Source : **Vélib' Métropole** (open data Paris) — dataset `velib-disponibilite-en-temps-reel`
+  via l'API Opendatasoft v2.1 (`https://opendata.paris.fr`). Temps réel, sans authentification.
+- 3 codes station retenus : `7009` (Assemblée Nationale), `15104` (Hôpital Européen Georges Pompidou), `12127` (Tremblay - Lac des Minimes)
+- **Risque** : rate limits / latence / indisponibilité. Mitigation : abstraction « data source » + fixtures/mocks.
 - Fréquence de rafraîchissement : <!-- TODO(apprenant) : ex. cache 5 min en phase 5 -->
 
 ## 6. Critères de succès de la phase 1
 
 - [x] Board Kanban opérationnel (7 phases en issues)
-- [x] 3 senseBox IDs notés
+- [x] 3 codes station Vélib' notés
 - [ ] Méthode choisie + justifiée
 - [ ] Ce charter complété et commité
 - [x] Aucun code applicatif
