@@ -1,13 +1,25 @@
-# HiveBox — Roadmap mentorée (7 phases)
+# HiveBox × Vélib' — Roadmap mentorée (7 phases)
 
 > Référence : https://devopsroadmap.io/projects/hivebox/
 > Une phase = une branche `phase-N-<slug>` = une PR vers `main`. On ne passe à la phase suivante
 > qu'après review mentor `APPROVED` + CI verte.
 
-> ⚠️ **Dépendance externe instable** : `api.opensensemap.org` renvoie `502` sur `/boxes`
-> (constaté le 2026-12-10). Dès la Phase 2/3, introduire une **abstraction « data source »**
-> (interface + implémentation réelle + implémentation mock/fixtures) pour développer et tester
-> sans dépendre du réseau. Ne jamais bloquer sur une API tierce.
+> **Variante open data française** : on garde la démarche HiveBox du roadmap, mais la source de
+> données est **Vélib' Métropole** (open data Paris), temps réel et **sans authentification**.
+
+## Source de données
+
+- **Dataset** : `velib-disponibilite-en-temps-reel` sur `https://opendata.paris.fr`.
+- **API** : Opendatasoft Explore v2.1 —
+  `https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records`
+- **Volume** : ~1 500 stations, mise à jour fréquente (champ `duedate`).
+- **Champs utiles** : `stationcode`, `name`, `capacity`, `numbikesavailable`, `mechanical`, `ebike`,
+  `numdocksavailable`, `is_installed`, `is_renting`, `is_returning`, `coordonnees_geo`.
+- **3 stations retenues** : `7009` (Assemblée Nationale), `15104` (Hôpital Européen Georges Pompidou),
+  `12127` (Tremblay - Lac des Minimes) — modifiables par variable d'environnement.
+- ⚠️ **Risques** : rate limits, latence, indisponibilité. Dès la Phase 2/3, introduire une
+  **abstraction « data source »** (interface + implémentation réelle + implémentation mock/fixtures)
+  pour développer et tester sans dépendre du réseau. Ne jamais bloquer sur une API tierce.
 
 ## Tableau de bord
 
@@ -30,13 +42,13 @@ Légende : ⬜ à faire · 🟡 en cours · 🟢 PR approuvée · ✅ merge
 - Comprendre son rôle, collaboration, SDLC, Agile.
 - Choisir la méthode (Kanban recommandé) et le justifier.
 - Créer le board Kanban (GitHub Projects), les epics/issues par phase.
-- Sélectionner 3 senseBox IDs proches.
+- Sélectionner 3 stations Vélib' (codes `stationcode`).
 - Rédiger un mini charter : objectifs, non-objectifs, contraintes.
 
 **DoD**
 - [ ] Board Kanban opérationnel + issues des 7 phases
 - [ ] Méthode Agile choisie + justification (1 paragraphe)
-- [ ] 3 senseBox IDs notés dans un doc
+- [ ] 3 codes station Vélib' notés dans un doc
 - [ ] Charter (objectifs / hors-scope / contraintes) commité
 - [ ] Pas de code applicatif
 
@@ -55,7 +67,7 @@ Légende : ⬜ à faire · 🟡 en cours · 🟢 PR approuvée · ✅ merge
 
 ## Phase 3 — API testée + CI (module 3)
 
-- Endpoints `GET /version` et `GET /temperature` (moyenne des 3 senseBox, données ≤ 1 h).
+- Endpoints `GET /version` et `GET /availability` (agrégat des 3 stations, données ≤ 1 h).
 - Tests unitaires de tous les endpoints.
 - Lint code (Pylint) + Dockerfile (Hadolint).
 - CI GitHub Actions : lint, build, tests, appel réel de `/version`.
@@ -70,9 +82,9 @@ Légende : ⬜ à faire · 🟡 en cours · 🟢 PR approuvée · ✅ merge
 
 ## Phase 4 — Config, metrics, Kind, CD (module 4)
 
-- senseBox configurables par variables d'environnement.
+- Stations Vélib' configurables par variables d'environnement (codes station).
 - `GET /metrics` (métriques Prometheus par défaut).
-- `/temperature` ajoute `status`: <10 Too Cold, 11–36 Good, >37 Too Hot.
+- `/availability` ajoute `status` : `Closed` (non installée), `Unavailable` (non louable), `Available`.
 - Tests d'intégration.
 - Kind + Ingress-Nginx + manifestes Kubernetes.
 - CI : tests d'intégration, SonarQube/Semgrep, Terrascan.
