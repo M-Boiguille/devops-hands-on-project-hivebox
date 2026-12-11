@@ -57,7 +57,8 @@ Here is a pre-start checklist:
 
 ## Implementation
 
-** ADD YOUR IMPLEMENTATION DOCUMENTATION HERE **
+Application: ./app/
+Présentation: ./app/README.md
 
 ---
 
