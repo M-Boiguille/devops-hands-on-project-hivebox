@@ -99,3 +99,13 @@ Format : une entrée par session. Ne jamais supprimer ; on ajoute en haut.
   (image ~141 MB, sortie `v0.0.1`).
 - Revue Phase 2 : manque `.dockerignore`, commande `docker build` du README incorrecte,
   base `python:slim-bookworm` non pinnée, `ADD` → `COPY`.
+
+---
+
+## 2026-12-11 — Phase 2 terminée
+
+- Phase 2 mergée (PR #16) : `app/` version `v0.0.1`, Dockerfile Debian slim,
+  utilisateur non-root, `useradd` avant COPY (`api.py` = `app:app`), image 124 MB.
+- FastAPI retiré de la Phase 2 (prévu Phase 3). README build/rebuild/run corrigé.
+- Issue #3 fermée ; board → Done. Revue mentor : 4 itérations, puis APPROVED.
+- Prochaine étape : Phase 3 (API testée + CI + qualité).
