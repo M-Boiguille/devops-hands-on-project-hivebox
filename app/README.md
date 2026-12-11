@@ -10,14 +10,14 @@ Build :
 
 ```bash
 cd ./app
-docker build --no-cache -t hivebox:v0.0.1
+docker build -t hivebox:v0.0.1 .
 ```
 
 Rebuild (sans cache)
 
 ```bash
 cd ./app
-docker build --no-cache hivebox:v0.0.1
+docker build --no-cache -t hivebox:v0.0.1 .
 ```
 
 Run :
