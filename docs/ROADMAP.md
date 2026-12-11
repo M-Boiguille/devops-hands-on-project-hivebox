@@ -31,7 +31,7 @@
 | Phase | Module | Thème | Statut | Branche / PR |
 |-------|--------|-------|--------|--------------|
 | 1 | M1 | Kickoff, Agile, préparation | ✅ merge | #14 |
-| 2 | M2 | Code (v0.0.1) + Docker | 🟡 en cours | `phase-2-v0.0.1` |
+| 2 | M2 | Code (v0.0.1) + Docker | ✅ merge | #16 |
 | 3 | M3 | API testée + CI + qualité | ⬜ | — |
 | 4 | M4 | Config env, metrics, Kind, CD | ⬜ | — |
 | 5 | M5 | Cache MinIO/Valkey, Helm, IaC, E2E | ⬜ | — |
